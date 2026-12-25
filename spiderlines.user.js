@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PaintFloid's Spiderlines Tampermonkey-Tradingview
 // @namespace    https://github.com/420vet/spiderlines-tampermonkey-tradingview
-// @version      1.2.0
+// @version      1.2.1
 // @author       PaintFloid
 // @homepageURL  https://github.com/420vet/spiderlines-tampermonkey-tradingview
 // @supportURL   https://github.com/420vet/spiderlines-tampermonkey-tradingview/issues
@@ -525,6 +525,17 @@
         return input.value;
     };
 
+    const placePanel = (panel, left, top) => {
+        const clamp = (value, fallback, max) => Math.max(0, Math.min(Number.isFinite(value) ? value : fallback, max));
+        const position = {
+            left: clamp(left, window.innerWidth - 340, window.innerWidth - panel.offsetWidth),
+            top: clamp(top, DEFAULT_SETTINGS.panelTop, window.innerHeight - 30),
+        };
+        panel.style.left = `${position.left}px`;
+        panel.style.top = `${position.top}px`;
+        return position;
+    };
+
     const makeDraggable = (panel, handle) => {
         handle.addEventListener('mousedown', event => {
             if (event.target.closest('button')) return;
@@ -532,10 +543,7 @@
             const startY = event.clientY;
             const rect = panel.getBoundingClientRect();
             const onMove = moveEvent => {
-                const left = Math.min(Math.max(0, rect.left + moveEvent.clientX - startX), window.innerWidth - 60);
-                const top = Math.min(Math.max(0, rect.top + moveEvent.clientY - startY), window.innerHeight - 30);
-                panel.style.left = `${left}px`;
-                panel.style.top = `${top}px`;
+                const { left, top } = placePanel(panel, rect.left + moveEvent.clientX - startX, rect.top + moveEvent.clientY - startY);
                 settings.panelLeft = left;
                 settings.panelTop = top;
             };
@@ -580,9 +588,9 @@
         panel.id = 'spiderlines-panel';
         panel.innerHTML = PANEL_HTML;
         panel.classList.toggle('sl-collapsed', settings.collapsed);
-        panel.style.top = `${settings.panelTop ?? 80}px`;
-        panel.style.left = `${settings.panelLeft ?? Math.max(0, window.innerWidth - 340)}px`;
         document.body.appendChild(panel);
+        placePanel(panel, settings.panelLeft, settings.panelTop);
+        window.addEventListener('resize', () => placePanel(panel, settings.panelLeft, settings.panelTop));
         ui.panel = panel;
         ui.status = panel.querySelector('.sl-status');
         ui.pickButton = panel.querySelector('[data-action="pick"]');
