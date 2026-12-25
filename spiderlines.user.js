@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PaintFloid's Spiderlines Tampermonkey-Tradingview
-// @namespace    https://github.com/fravalar/spiderlines-tampermonkey-tradingview
-// @version      1.2.1
+// @namespace    https://github.com/420vet/spiderlines-tampermonkey-tradingview
+// @version      1.2.2
 // @author       PaintFloid
 // @homepageURL  https://github.com/fravalar/spiderlines-tampermonkey-tradingview
 // @supportURL   https://github.com/fravalar/spiderlines-tampermonkey-tradingview/issues
