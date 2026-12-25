@@ -14,7 +14,7 @@ The rays are ordinary TradingView drawings, so they:
 1. Install the **Tampermonkey** extension in your browser (Brave, Chrome, Edge or Firefox).
 2. **Chromium browsers (Brave, Chrome, Edge):** open `brave://extensions` (or `chrome://extensions` / `edge://extensions`), open **Details** for Tampermonkey and turn on **Allow User Scripts**. On older browser versions, turn on **Developer mode** (top right) instead.
 3. Open the install link and click **Install** in the Tampermonkey dialog:
-   **[spiderlines.user.js](https://raw.githubusercontent.com/420vet/spiderlines-tampermonkey-tradingview/main/spiderlines.user.js)**
+   **[spiderlines.user.js](https://raw.githubusercontent.com/fravalar/spiderlines-tampermonkey-tradingview/main/spiderlines.user.js)**
 4. Open or reload a chart at `https://www.tradingview.com/chart/`. The **PaintFloid's Spiderlines** panel appears near the top right of the page.
 
 Tampermonkey checks the same URL for new versions, so updates install automatically.
@@ -78,7 +78,7 @@ The panel can be dragged by its header and collapsed with the `_` button. Every 
 | Symptom | Fix |
 |---|---|
 | The panel does not appear | Make sure **Allow User Scripts** (or Developer mode) is on for Tampermonkey, the script is enabled in the Tampermonkey dashboard, and you are on a `/chart` page. Then reload the page. |
-| `TradingViewApi not found` | TradingView may have changed its internal API. Please [open an issue](https://github.com/420vet/spiderlines-tampermonkey-tradingview/issues) and paste the status message. |
+| `TradingViewApi not found` | TradingView may have changed its internal API. Please [open an issue](https://github.com/fravalar/spiderlines-tampermonkey-tradingview/issues) and paste the status message. |
 | `Could not read chart bars` / `Ray creation failed` | Reload the chart. If the error comes back, open an issue with the message and your browser version. |
 | `Anchor is older than the loaded history` | Scroll the chart left until TradingView loads bars back to the anchor, then click **Draw** again. |
 | `No confirmed pivots after the anchor` | Move the anchor further back, lower the left/right bars, or wait for more candles to close. |

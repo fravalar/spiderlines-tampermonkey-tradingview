@@ -1,12 +1,12 @@
 // ==UserScript==
 // @name         PaintFloid's Spiderlines Tampermonkey-Tradingview
-// @namespace    https://github.com/420vet/spiderlines-tampermonkey-tradingview
+// @namespace    https://github.com/fravalar/spiderlines-tampermonkey-tradingview
 // @version      1.2.1
 // @author       PaintFloid
-// @homepageURL  https://github.com/420vet/spiderlines-tampermonkey-tradingview
-// @supportURL   https://github.com/420vet/spiderlines-tampermonkey-tradingview/issues
-// @updateURL    https://raw.githubusercontent.com/420vet/spiderlines-tampermonkey-tradingview/main/spiderlines.user.js
-// @downloadURL  https://raw.githubusercontent.com/420vet/spiderlines-tampermonkey-tradingview/main/spiderlines.user.js
+// @homepageURL  https://github.com/fravalar/spiderlines-tampermonkey-tradingview
+// @supportURL   https://github.com/fravalar/spiderlines-tampermonkey-tradingview/issues
+// @updateURL    https://raw.githubusercontent.com/fravalar/spiderlines-tampermonkey-tradingview/main/spiderlines.user.js
+// @downloadURL  https://raw.githubusercontent.com/fravalar/spiderlines-tampermonkey-tradingview/main/spiderlines.user.js
 // @description  Draws native TradingView rays from an anchor point to every confirmed pivot high/low after it. Rays are regular drawings: editable, saved in the layout and visible on every timeframe.
 // @match        https://www.tradingview.com/*
 // @match        https://tradingview.com/*
